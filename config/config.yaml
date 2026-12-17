@@ -1,0 +1,93 @@
+# 机甲杯视觉参数表：由 vision_tune / vision_main 生成，注释随代码同步升级。
+# 手工改也生效：重新运行程序即读取本文件。
+
+# ---------- proc ----------
+proc.width: 640  # 检测分辨率宽度，越小越快
+
+# ---------- cam ----------
+cam.index: 0  # 相机编号 /dev/videoN
+cam.width: 1280  # 采集宽度
+cam.height: 720  # 采集高度
+cam.fps: 120  # 目标帧率
+cam.exposure: -6  # 曝光，越小越暗（-1 自动）
+cam.gain: 0  # 模拟增益
+
+# ---------- color ----------
+color.red_h_lo1: 0  # 红方灯色低段 H 下界
+color.red_h_hi1: 10  # 红方灯色低段 H 上界
+color.red_h_lo2: 170  # 红方灯色高段 H 下界
+color.red_h_hi2: 180  # 红方灯色高段 H 上界
+color.s_min: 120  # 饱和下限，压灰白背景
+color.v_min: 100  # 亮度下限；别太低，否则暗灯条也算亮
+color.blue_h_lo: 100  # 蓝方灯色 H 下界
+color.blue_h_hi: 140  # 蓝方灯色 H 上界
+color.blur: 0  # 高斯半径，0=不糊
+color.open_k: 1  # 开运算核，去噪点
+color.close_k: 1  # 闭运算核，1=不做（防连条）
+
+# ---------- bar ----------
+bar.min_area: 8
+bar.max_area: 3000  # 灯条最大面积（防多灯条粘连）
+bar.min_aspect: 1.4  # 长宽比下限
+bar.min_fill: 0.35  # 填充度下限
+
+# ---------- target ----------
+target.cluster_link: 2.5
+target.pending_bars: 4
+target.activated_bars: 2  # 已激活灯条数（仅两侧 2 条）
+target.opposite_tol_deg: 35  # 两侧亮共线容差(deg)
+target.disc_radius_mm: 97.5  # 靶面半径 Ø195/2
+target.wheel_radius_mm: 350  # 五靶轨迹半径 Ø700/2
+target.bar_span_mm: 110  # 对侧灯条中心距，测距标定用
+target.min_conf: 0.5  # 灯效判定置信下限
+
+# ---------- pose ----------
+pose.dist_min: 0.8  # 距离下限(m)
+pose.dist_max: 6  # 距离上限(m)
+pose.reproj_max_px: 10  # 重投影误差上限(px)
+pose.refine: 1  # 1=LM 精修
+
+# ---------- aim ----------
+aim.cam_pitch_deg: 0  # 相机相对云台抬头角
+aim.cam_yaw_deg: 0  # 相机相对云台右偏角
+aim.cam_roll_deg: 0  # 相机滚转
+aim.cam_x_m: 0  # 相机平移 X(m)
+aim.cam_y_m: 0  # 相机平移 Y(m)
+aim.cam_z_m: 0  # 相机平移 Z(m)
+aim.muzzle_x_m: 0  # 枪口平移 X(m)
+aim.muzzle_y_m: 0.075  # 枪口平移 Y(m)（相机系向下为正）：枪口低于相机取正
+aim.muzzle_z_m: 0.059  # 枪口平移 Z(m)
+aim.bullet_speed: 22  # 实测弹速(m/s)，0=不补偿
+aim.gravity: 9.8  # 重力加速度
+aim.lead_enable: 0  # 1=算法内部图像位移提前量；动靶提前量由节点用云台角速度计算
+aim.lead_frames: 8  # 速度拟合窗口帧数
+aim.lead_max_mps: 2.5  # 提前量速度门限(m/s)
+aim.yaw_min_deg: -30  # 射界左限(deg)
+aim.yaw_max_deg: 30  # 射界右限(deg)
+aim.pitch_min_deg: -20  # 射界下限(deg)
+aim.pitch_max_deg: 28  # 射界上限(deg)
+
+# ---------- calib ----------
+calib.fx: 700  # 内参 fx
+calib.fy: 700  # 内参 fy
+calib.cx: 640  # 主点 cx
+calib.cy: 360  # 主点 cy
+calib.k1: 0  # 径向畸变 k1
+calib.k2: 0  # 径向畸变 k2
+calib.p1: 0  # 切向畸变 p1
+calib.p2: 0  # 切向畸变 p2
+calib.k3: 0  # 径向畸变 k3
+
+# ---------- bridge ----------
+bridge.udp_port: 9000  # UDP 目标端口
+bridge.watchdog_ms: 500  # 无新帧多久报 stale(ms)
+
+# ---------- display ----------
+display.show_mask: 0  # 1=显示掩膜窗
+display.show_debug: 1  # 1=显示判据数值
+display.win_w: 960  # 显示窗宽度
+
+# ---------- 字符串项 ----------
+color.mode: both  # red | blue | both
+bridge.mode: print  # print | udp | none
+bridge.udp_host: 127.0.0.1  # 目标 IP
